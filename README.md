@@ -67,7 +67,7 @@ I am an R&D Software Engineer specialized in **Point Cloud Processing**, **LiDAR
 <!--END_SECTION_PROFILE_VIEWS:readme-info-->
 
 <!--START_SECTION_LINES_OF_CODE:readme-info-->
-**From Hello World I have written 1.5 million Lines of Code 🧑‍💻**
+**From Hello World I have written 1.9 million Lines of Code 🧑‍💻**
 <!--END_SECTION_LINES_OF_CODE:readme-info-->
 
 <!--START_SECTION_DAILY_COMMIT:readme-info-->
