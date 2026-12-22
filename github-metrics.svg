@@ -1,58 +1,52 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 370" width="100%" height="370">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 678 440" width="678" height="440" role="img" aria-label="macOS Terminal window introducing Andrea Piscitelli">
   <defs>
     <style>
-      .terminal {
-        font-family: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
-        font-size: 13.5px;
-        line-height: 20px;
-      }
-      @keyframes blink {
-        0%, 100% { opacity: 1; }
-        50% { opacity: 0; }
-      }
-      .cursor {
-        animation: blink 1s infinite;
-        fill: #38bdf8;
-      }
+      text { font: 13px "SF Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace; fill: #e6e6e6; }
+      .k { fill: #6cb0ff; font-weight: 700; }
+      .s { fill: #5fd38a; }
+      .b { font-weight: 700; }
+      .title { font: 600 13px -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", Arial, sans-serif; fill: #b9b9bb; }
+      .cursor { fill: #9a9a9a; animation: blink 1.1s steps(1) infinite; }
+      @keyframes blink { 50% { opacity: 0; } }
+      @media (prefers-reduced-motion: reduce) { .cursor { animation: none; } }
     </style>
+    <clipPath id="window"><rect width="650" height="406" rx="11"/></clipPath>
+    <filter id="shadow" x="-5%" y="-5%" width="110%" height="115%"><feDropShadow dx="0" dy="5" stdDeviation="6" flood-color="#000" flood-opacity=".35"/></filter>
   </defs>
-
-  <!-- Window Frame -->
-  <rect x="0.5" y="0.5" width="719" height="369" rx="10" fill="#0d1117" stroke="#30363d" stroke-width="1"/>
-
-  <!-- Title Bar -->
-  <path d="M 0.5 10.5 Q 0.5 0.5 10.5 0.5 L 709.5 0.5 Q 719.5 0.5 719.5 10.5 L 719.5 36.5 L 0.5 36.5 Z" fill="#161b22"/>
-  <line x1="0.5" y1="36.5" x2="719.5" y2="36.5" stroke="#30363d" stroke-width="1"/>
-
-  <!-- Window Controls -->
-  <circle cx="20" cy="18.5" r="6" fill="#ff5f56" stroke="#e0443e" stroke-width="0.5"/>
-  <circle cx="38" cy="18.5" r="6" fill="#ffbd2e" stroke="#dea123" stroke-width="0.5"/>
-  <circle cx="56" cy="18.5" r="6" fill="#27c93f" stroke="#1aab29" stroke-width="0.5"/>
-
-  <!-- Title Text -->
-  <text x="360" y="23" fill="#8b949e" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" text-anchor="middle">ndree97@napoli: ~ (zsh)</text>
-
-  <!-- Terminal Content -->
-  <text class="terminal" x="22" y="65">
-    <!-- Command 1: whoami -->
-    <tspan x="22" dy="0"><tspan fill="#38bdf8" font-weight="bold">ndree97@napoli</tspan><tspan fill="#8b949e">:</tspan><tspan fill="#a78bfa">~</tspan><tspan fill="#8b949e">$</tspan> <tspan fill="#f0f6fc">whoami</tspan></tspan>
-    <tspan x="22" dy="22"><tspan fill="#4ade80" font-weight="bold">Andrea Piscitelli</tspan></tspan>
-
-    <!-- Command 2: cat profile.json -->
-    <tspan x="22" dy="28"><tspan fill="#38bdf8" font-weight="bold">ndree97@napoli</tspan><tspan fill="#8b949e">:</tspan><tspan fill="#a78bfa">~</tspan><tspan fill="#8b949e">$</tspan> <tspan fill="#f0f6fc">cat profile.json</tspan></tspan>
-    <tspan x="22" dy="22"><tspan fill="#8b949e">{</tspan></tspan>
-    <tspan x="22" dy="20">  <tspan fill="#f43f5e">"title"</tspan><tspan fill="#8b949e">:</tspan> <tspan fill="#7dd3fc">"R&amp;D Software Engineer"</tspan><tspan fill="#8b949e">,</tspan></tspan>
-    <tspan x="22" dy="20">  <tspan fill="#f43f5e">"company"</tspan><tspan fill="#8b949e">:</tspan> <tspan fill="#7dd3fc">"3F &amp; Edin"</tspan><tspan fill="#8b949e">,</tspan></tspan>
-    <tspan x="22" dy="20">  <tspan fill="#f43f5e">"location"</tspan><tspan fill="#8b949e">:</tspan> <tspan fill="#7dd3fc">"Naples, Italy"</tspan><tspan fill="#8b949e">,</tspan></tspan>
-    <tspan x="22" dy="20">  <tspan fill="#f43f5e">"domain"</tspan><tspan fill="#8b949e">:</tspan> <tspan fill="#7dd3fc">"3D Computer Vision &amp; Autonomous Systems"</tspan><tspan fill="#8b949e">,</tspan></tspan>
-    <tspan x="22" dy="20">  <tspan fill="#f43f5e">"focus"</tspan><tspan fill="#8b949e">:</tspan> <tspan fill="#8b949e">[</tspan></tspan>
-    <tspan x="22" dy="20">    <tspan fill="#7dd3fc">"Point Cloud Processing"</tspan><tspan fill="#8b949e">,</tspan></tspan>
-    <tspan x="22" dy="20">    <tspan fill="#7dd3fc">"LiDAR Integration"</tspan><tspan fill="#8b949e">,</tspan></tspan>
-    <tspan x="22" dy="20">    <tspan fill="#7dd3fc">"NeRF &amp; Geometric Deep Learning"</tspan></tspan>
-    <tspan x="22" dy="20">  <tspan fill="#8b949e">]</tspan></tspan>
-    <tspan x="22" dy="20"><tspan fill="#8b949e">}</tspan></tspan>
-
-    <!-- Prompt with blinking cursor -->
-    <tspan x="22" dy="28"><tspan fill="#38bdf8" font-weight="bold">ndree97@napoli</tspan><tspan fill="#8b949e">:</tspan><tspan fill="#a78bfa">~</tspan><tspan fill="#8b949e">$</tspan> <tspan class="cursor">▊</tspan></tspan>
-  </text>
+  <g transform="translate(14 10)">
+    <rect width="650" height="406" rx="11" fill="#1e1e1e" filter="url(#shadow)"/>
+    <g clip-path="url(#window)">
+      <rect width="650" height="30" fill="#38383a"/>
+      <rect y="29" width="650" height="1" fill="#000" opacity=".55"/>
+    </g>
+    <rect x=".5" y=".5" width="649" height="405" rx="10.5" fill="none" stroke="#fff" stroke-opacity=".16"/>
+    <circle cx="19" cy="14.5" r="6" fill="#ff5f57"/>
+    <circle cx="39" cy="14.5" r="6" fill="#febc2e"/>
+    <circle cx="59" cy="14.5" r="6" fill="#28c840"/>
+    <g transform="translate(234 8)">
+      <path d="M0 2.2Q0 .8 1.4 .8H5l1.5 1.6h6.1Q14 2.4 14 3.8v6.8Q14 12 12.6 12H1.4Q0 12 0 10.6Z" fill="#3f9fe0"/>
+      <path d="M0 4.6h14v6Q14 12 12.6 12H1.4Q0 12 0 10.6Z" fill="#6cc4f7"/>
+    </g>
+    <text class="title" x="334" y="19" text-anchor="middle">ndree97 — -zsh — 80×20</text>
+    <text x="12" y="51" textLength="328.9" xml:space="preserve"><tspan class="t">Last login: Tue Dec 22 09:41:07 on ttys000</tspan></text>
+    <text x="12" y="69" textLength="187.9" xml:space="preserve"><tspan class="p">ndree97@napoli ~ % </tspan><tspan class="t">id -F</tspan></text>
+    <text x="12" y="87" textLength="133.1" xml:space="preserve"><tspan class="t">Andrea Piscitelli</tspan></text>
+    <text x="12" y="105" textLength="281.9" xml:space="preserve"><tspan class="p">ndree97@napoli ~ % </tspan><tspan class="t">jq . profile.json</tspan></text>
+    <text x="12" y="123" textLength="7.8" xml:space="preserve"><tspan class="b">{</tspan></text>
+    <text x="12" y="141" textLength="274.1" xml:space="preserve"><tspan class="t">  </tspan><tspan class="k">"title"</tspan><tspan class="b">:</tspan><tspan class="t"> </tspan><tspan class="s">"R&amp;D Software Engineer"</tspan><tspan class="b">,</tspan></text>
+    <text x="12" y="159" textLength="195.8" xml:space="preserve"><tspan class="t">  </tspan><tspan class="k">"company"</tspan><tspan class="b">:</tspan><tspan class="t"> </tspan><tspan class="s">"3F &amp; Edin"</tspan><tspan class="b">,</tspan></text>
+    <text x="12" y="177" textLength="234.9" xml:space="preserve"><tspan class="t">  </tspan><tspan class="k">"location"</tspan><tspan class="b">:</tspan><tspan class="t"> </tspan><tspan class="s">"Naples, Italy"</tspan><tspan class="b">,</tspan></text>
+    <text x="12" y="195" textLength="422.8" xml:space="preserve"><tspan class="t">  </tspan><tspan class="k">"domain"</tspan><tspan class="b">:</tspan><tspan class="t"> </tspan><tspan class="s">"3D Computer Vision &amp; Autonomous Systems"</tspan><tspan class="b">,</tspan></text>
+    <text x="12" y="213" textLength="94.0" xml:space="preserve"><tspan class="t">  </tspan><tspan class="k">"focus"</tspan><tspan class="b">:</tspan><tspan class="t"> </tspan><tspan class="b">[</tspan></text>
+    <text x="12" y="231" textLength="227.1" xml:space="preserve"><tspan class="t">    </tspan><tspan class="s">"Point Cloud Processing"</tspan><tspan class="b">,</tspan></text>
+    <text x="12" y="249" textLength="187.9" xml:space="preserve"><tspan class="t">    </tspan><tspan class="s">"LiDAR Integration"</tspan><tspan class="b">,</tspan></text>
+    <text x="12" y="267" textLength="281.9" xml:space="preserve"><tspan class="t">    </tspan><tspan class="s">"NeRF &amp; Geometric Deep Learning"</tspan></text>
+    <text x="12" y="285" textLength="23.5" xml:space="preserve"><tspan class="t">  </tspan><tspan class="b">]</tspan></text>
+    <text x="12" y="303" textLength="7.8" xml:space="preserve"><tspan class="b">}</tspan></text>
+    <text x="12" y="321" textLength="234.9" xml:space="preserve"><tspan class="p">ndree97@napoli ~ % </tspan><tspan class="t">ls projects</tspan></text>
+    <text x="12" y="339" textLength="321.0" xml:space="preserve"><tspan class="t">PARTiaL2GLOBAL          PC_plane_detector</tspan></text>
+    <text x="12" y="357" textLength="297.5" xml:space="preserve"><tspan class="t">PC_identity             geotiff_tiling</tspan></text>
+    <text x="12" y="375" textLength="148.8" xml:space="preserve"><tspan class="p">ndree97@napoli ~ % </tspan></text>
+    <rect class="cursor" x="160.8" y="362" width="7.83" height="16"/>
+  </g>
 </svg>

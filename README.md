@@ -1,6 +1,6 @@
 <div align="center">
   <h1>👋 Hi, I'm Andrea Piscitelli</h1>
-  <img src="github-metrics.svg" alt="Terminal Header" width="100%" />
+  <img src="github-metrics.svg" alt="macOS Terminal window: Andrea Piscitelli, R&amp;D Software Engineer at 3F &amp; Edin, Naples. 3D computer vision and autonomous systems." width="100%" />
 
   <p align="center">
     <a href="https://github.com/ndree97">
@@ -13,10 +13,6 @@
 
 ### 🚀 **About Me & Engineering Focus**
 
-<div align="center">
-  <img src="profile-3d-contrib/profile-gitblock.svg" alt="3D Profile Contrib (Git Block)" width="100%" />
-</div>
-
 I am an R&D Software Engineer specialized in **Point Cloud Processing**, **LiDAR Integration**, and **Robotics**. My work bridges the gap between hardware sensory acquisition and robust 3D reconstruction, computer vision, and autonomous inspection pipelines.
 
 - 🔭 **Current Focus**: Designing automated 3D reconstruction pipelines and autonomous inspection workstations at **3F & Edin**.
@@ -24,17 +20,38 @@ I am an R&D Software Engineer specialized in **Point Cloud Processing**, **LiDAR
 - 📐 **Geometric Vision & Robotics**: Developing multi-scale coarse-to-fine registration algorithms (FPFH + RANSAC + Point-to-Plane ICP) and integrating ROS/ROS2 with visual/LiDAR SLAM.
 
 ---
-<div align="center">
-  <img src="https://github-profile-summary-cards.vercel.app/api/cards/profile-details?username=ndree97&theme=gotham" alt="Profile Details" /><br/>
-  <!-- <img src="https://github-profile-summary-cards.vercel.app/api/cards/repos-per-language?username=ndree97&theme=gotham" alt="Repos per Language" />
-  <img src="https://github-profile-summary-cards.vercel.app/api/cards/most-commit-language?username=ndree97&theme=gotham" alt="Most Commit Language" /><br/>
-  <img src="https://github-profile-summary-cards.vercel.app/api/cards/stats?username=ndree97&theme=gotham" alt="GitHub Stats" /> -->
-  <img src="https://github-profile-summary-cards.vercel.app/api/cards/productive-time?username=ndree97&theme=gotham&utcOffset=2" alt="Productive Time" />
-</div>
 
-<div align="center">
-  <img src="metrics.plugin.isocalendar.fullyear.svg" alt="Isometric Commit Calendar" width="100%" />
-</div>
+### 🔬 **Featured Projects**
+
+<table>
+  <tr>
+    <td colspan="2">
+      <a href="https://github.com/ndree97/PC_plane_detector"><img src="https://raw.githubusercontent.com/ndree97/PC_plane_detector/HEAD/docs/images/pipeline_preview.png" alt="PC_plane_detector: a LiDAR point cloud on the left, the extracted floors and walls on the right" width="100%" /></a>
+      <h4>🏗️ <a href="https://github.com/ndree97/PC_plane_detector">PC_plane_detector</a></h4>
+      Finds floors, ceilings and walls in LiDAR and photogrammetry point clouds, trims them where they meet, and exports them to CAD (DXF).
+      <br /><sub><b>Python · Open3D · PyVista</b></sub>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
+      <h4>🧩 <a href="https://github.com/ndree97/PARTiaL2GLOBAL">PARTiaL2GLOBAL</a></h4>
+      Aligns a small partial scan to a huge reference model: FPFH, then RANSAC or FGR, then multi-scale ICP, with error maps to check the result.
+      <br /><sub><b>Python · Open3D · PyVista · PyQt5</b></sub>
+    </td>
+    <td width="50%" valign="top">
+      <h4>🪪 <a href="https://github.com/ndree97/PC_identity">PC_identity</a></h4>
+      An ID card for any point cloud: reads LAS, LAZ, E57 and PLY files and works out the sensor, software and coordinate system behind them.
+      <br /><sub><b>Python · PyQt5 · HTML reports</b></sub>
+    </td>
+  </tr>
+  <tr>
+    <td colspan="2">
+      <h4>🗺️ <a href="https://github.com/ndree97/geotiff_tiling">geotiff_tiling</a></h4>
+      Turns GeoTIFFs and drone surveys (DJI Terra, Pix4D) into map tiles for Google Maps, Leaflet and OpenLayers.
+      <br /><sub><b>Python · GDAL · Qt</b></sub>
+    </td>
+  </tr>
+</table>
 
 ---
 
@@ -42,12 +59,14 @@ I am an R&D Software Engineer specialized in **Point Cloud Processing**, **LiDAR
 
 <p align="left">
   <a href="https://skillicons.dev">
-    <img src="https://skillicons.dev/icons?i=py,cpp,cs,swift,matlab,js,html,css,bash,powershell,gtk,latex,md,pytorch,tensorflow,opencv,anaconda,threejs,ros,cmake,arduino,raspberrypi,unity,sketchup,figma,ps,react,vue,flutter,tailwind,bootstrap,fastapi,flask,nodejs,express,nestjs,graphql,npm,postman,docker,kubernetes,openstack,git,github,gitlab,gcp,cloudflare,vercel,supabase,firebase,mongodb,mysql,redis,kafka,vscode,visualstudio,eclipse,obsidian,notion,ableton,linux,apple,windows,discord,stackoverflow&perline=13" alt="Tech Stack" />
+    <img src="https://skillicons.dev/icons?i=py,cpp,pytorch,tensorflow,opencv,ros,cmake,qt,threejs,raspberrypi,arduino,docker,git,linux&perline=14" alt="Tech Stack" />
   </a>
 </p>
 
+Plus the 3D essentials: **Open3D**, **PyVista** and **GDAL**.
+
 <details>
-  <summary>🔍 <strong>Categorical Breakdown (65 Technologies)</strong></summary>
+  <summary>🔍 <strong>Full toolbox</strong></summary>
 
   - **Languages & Scripting:** Python, C++, C#, Swift, MATLAB, JavaScript, HTML5, CSS3, Bash, PowerShell, GTK, LaTeX, Markdown.
   - **AI, 3D Vision, Robotics & Graphics:** PyTorch, TensorFlow, OpenCV, Anaconda, Three.js, ROS, CMake, Arduino, Raspberry Pi, Unity, SketchUp, Figma, Photoshop.
@@ -60,14 +79,26 @@ I am an R&D Software Engineer specialized in **Point Cloud Processing**, **LiDAR
 
 ### 📊 **GitHub Activity & Statistics**
 
+<details>
+<summary>📈 <strong>Open the numbers</strong></summary>
+
 <div align="center">
 
+<picture>
+  <source media="(prefers-color-scheme: light)" srcset="profile-3d-contrib/profile-gitblock.svg" />
+  <img src="profile-3d-contrib/profile-night-rainbow.svg" alt="3D contribution graph" width="100%" />
+</picture>
+
+<img src="metrics.plugin.isocalendar.fullyear.svg" alt="Isometric commit calendar" width="100%" />
+
+<img src="https://github-profile-summary-cards.vercel.app/api/cards/profile-details?username=ndree97&theme=gotham" alt="Profile details" />
+
+<img src="https://github-profile-summary-cards.vercel.app/api/cards/productive-time?username=ndree97&theme=gotham&utcOffset=2" alt="Commits by hour of the day" />
+
 <!--START_SECTION_PROFILE_VIEWS:readme-info-->
-**✨ 1 people were here!**
 <!--END_SECTION_PROFILE_VIEWS:readme-info-->
 
 <!--START_SECTION_LINES_OF_CODE:readme-info-->
-**From Hello World I have written 1.5 million Lines of Code 🧑‍💻**
 <!--END_SECTION_LINES_OF_CODE:readme-info-->
 
 <!--START_SECTION_DAILY_COMMIT:readme-info-->
@@ -102,16 +133,18 @@ My 💖 language Python
 Python       47 repos █████████████████████░░░░  83.9%
 TypeScript    4 repos ██░░░░░░░░░░░░░░░░░░░░░░░   7.1%
 HTML          3 repos █░░░░░░░░░░░░░░░░░░░░░░░░   5.4%
-Rust          1 repos ░░░░░░░░░░░░░░░░░░░░░░░░░   1.8%
-JavaScript    1 repos ░░░░░░░░░░░░░░░░░░░░░░░░░   1.8%
+Rust          1 repo  ░░░░░░░░░░░░░░░░░░░░░░░░░   1.8%
+JavaScript    1 repo  ░░░░░░░░░░░░░░░░░░░░░░░░░   1.8%
 ```
 <!--END_SECTION_LANGUAGE:readme-info-->
 
 <!--START_SECTION_CONTRIBUTIONS:readme-info-->
-**🏆 628 Contributions in year 2026**
+**🏆 628 contributions in the last 12 months**
 <!--END_SECTION_CONTRIBUTIONS:readme-info-->
 
 </div>
+
+</details>
 
 ---
 

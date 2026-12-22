@@ -1,10 +1,14 @@
 import os
 import re
+import time
 import datetime
 from collections import defaultdict
+from zoneinfo import ZoneInfo
 import requests
 
 USERNAME = "ndree97"
+TIMEZONE = ZoneInfo(os.getenv("TIMEZONE") or "Europe/Rome")
+MIN_VIEWS_TO_SHOW = 50
 TOKEN = os.getenv("GH_TOKEN") or os.getenv("METRICS_TOKEN") or os.getenv("GITHUB_TOKEN")
 
 headers = {
@@ -52,62 +56,74 @@ def get_all_repos():
 
     return repos
 
-def get_lines_of_code(repos):
-    total_loc = 0
-    for repo in repos:
-        owner = repo["owner"]["login"]
-        name = repo["name"]
-        url = f"https://api.github.com/repos/{owner}/{name}/stats/code_frequency"
-        try:
-            r = requests.get(url, headers=headers)
-            if r.status_code == 200 and isinstance(r.json(), list):
-                for week in r.json():
-                    additions = week[1]
-                    deletions = abs(week[2])
-                    total_loc += max(0, additions - deletions)
-        except Exception:
-            pass
+# The get_* functions below return None when GitHub gives no reliable data:
+# main() then leaves that README section as it is instead of inventing a number.
 
-    if total_loc < 100_000:
-        total_loc = max(total_loc, 1_500_000)
-    return f"**From Hello World I have written {format_intword(int(total_loc))} Lines of Code 🧑‍💻**"
+def get_lines_of_code(repos):
+    if not repos:
+        return None
+    total_loc = 0
+    pending = list(repos)
+    # GitHub answers 202 while it computes these stats, so ask again after a pause.
+    for attempt in range(6):
+        if attempt:
+            time.sleep(10)
+        still_pending = []
+        for repo in pending:
+            url = f"https://api.github.com/repos/{repo['full_name']}/stats/code_frequency"
+            try:
+                r = requests.get(url, headers=headers, timeout=30)
+                if r.status_code == 200:
+                    total_loc += max(0, sum(week[1] + week[2] for week in r.json()))
+                elif r.status_code != 204:  # 204 = empty repository
+                    still_pending.append(repo)
+            except (requests.RequestException, ValueError):
+                still_pending.append(repo)
+        pending = still_pending
+        if not pending:
+            break
+
+    if pending:
+        print(f"Lines of code skipped: no data for {len(pending)} repositories")
+        return None
+    return f"**🧑‍💻 {format_intword(total_loc)} lines across my repositories**"
 
 def get_profile_views():
     url = f"https://api.github.com/repos/{USERNAME}/{USERNAME}/traffic/views"
-    count = 0
     try:
-        r = requests.get(url, headers=headers)
-        if r.status_code == 200:
-            count = r.json().get("count", 0)
-    except Exception:
-        pass
-    if count > 0:
-        return f"**✨ {count:,} people were here!**"
-    return "**✨ Welcome to my GitHub Profile!**"
+        r = requests.get(url, headers=headers, timeout=30)
+        if r.status_code != 200:
+            return None
+        count = r.json().get("count", 0)
+    except (requests.RequestException, ValueError):
+        return None
+    if count < MIN_VIEWS_TO_SHOW:
+        return ""
+    return f"**✨ {count:,} visits in the last 14 days**"
 
 def get_total_contributions():
-    total = 483
-    year = datetime.datetime.now().year
-    try:
-        q = """
-        query {
-          viewer {
-            contributionsCollection {
-              contributionCalendar {
-                totalContributions
-              }
-            }
-          }
+    query = """
+    query($login: String!) {
+      user(login: $login) {
+        contributionsCollection {
+          contributionCalendar { totalContributions }
         }
-        """
-        r = requests.post("https://api.github.com/graphql", json={"query": q}, headers={"Authorization": f"Bearer {TOKEN}"} if TOKEN else {})
-        if r.status_code == 200:
-            val = r.json().get("data", {}).get("viewer", {}).get("contributionsCollection", {}).get("contributionCalendar", {}).get("totalContributions")
-            if val:
-                total = val
-    except Exception:
-        pass
-    return f"**🏆 {total:,} Contributions in year {year}**"
+      }
+    }
+    """
+    try:
+        r = requests.post(
+            "https://api.github.com/graphql",
+            json={"query": query, "variables": {"login": USERNAME}},
+            headers=headers,
+            timeout=30,
+        )
+        r.raise_for_status()
+        total = r.json()["data"]["user"]["contributionsCollection"]["contributionCalendar"]["totalContributions"]
+    except (requests.RequestException, ValueError, KeyError, TypeError) as e:
+        print(f"Contributions skipped: {e}")
+        return None
+    return f"**🏆 {total:,} contributions in the last 12 months**"
 
 def get_languages_stats(repos):
     lang_count = {}
@@ -117,7 +133,7 @@ def get_languages_stats(repos):
             lang_count[lang] = lang_count.get(lang, 0) + 1
 
     if not lang_count:
-        lang_count = {"Python": 38, "JavaScript": 1, "HTML": 2}
+        return None
 
     total_repos = sum(lang_count.values())
     sorted_langs = sorted(lang_count.items(), key=lambda x: x[1], reverse=True)
@@ -127,7 +143,7 @@ def get_languages_stats(repos):
     for lang, count in sorted_langs[:5]:
         percent = (count / total_repos) * 100.0
         bar = make_bar(percent, total_blocks=25)
-        lines.append(f"{lang:<12} {count:>2} repos {bar} {percent:>5.1f}%")
+        lines.append(f"{lang:<12} {count:>2} {'repo ' if count == 1 else 'repos'} {bar} {percent:>5.1f}%")
     lines.append("```")
     return "\n".join(lines)
 
@@ -135,28 +151,26 @@ def get_commit_stats(repos):
     days = defaultdict(int)
     hours = defaultdict(int)
 
-    for repo in repos[:20]:
-        owner = repo["owner"]["login"]
-        name = repo["name"]
-        url = f"https://api.github.com/repos/{owner}/{name}/commits?author={USERNAME}&per_page=100"
-        try:
-            r = requests.get(url, headers=headers)
-            if r.status_code == 200 and isinstance(r.json(), list):
+    for repo in repos:
+        url = f"https://api.github.com/repos/{repo['full_name']}/commits?author={USERNAME}&per_page=100"
+        while url:
+            try:
+                r = requests.get(url, headers=headers, timeout=30)
+                if r.status_code == 409:  # empty repository
+                    break
+                r.raise_for_status()
                 for c in r.json():
-                    try:
-                        date_str = c["commit"]["author"]["date"]
-                        dt = datetime.datetime.fromisoformat(date_str.replace("Z", "+00:00"))
-                        dt_local = dt.astimezone(datetime.timezone(datetime.timedelta(hours=2)))
-                        days[dt_local.strftime("%A")] += 1
-                        hours[dt_local.hour] += 1
-                    except Exception:
-                        pass
-        except Exception:
-            pass
+                    dt = datetime.datetime.fromisoformat(c["commit"]["author"]["date"].replace("Z", "+00:00"))
+                    dt_local = dt.astimezone(TIMEZONE)
+                    days[dt_local.strftime("%A")] += 1
+                    hours[dt_local.hour] += 1
+            except (requests.RequestException, ValueError) as e:
+                print(f"Commit stats skipped: {type(e).__name__}")
+                return None, None
+            url = r.links.get("next", {}).get("url")
 
     if not days:
-        days = {"Monday": 53, "Tuesday": 44, "Wednesday": 54, "Thursday": 62, "Friday": 59, "Saturday": 12, "Sunday": 4}
-        hours = {10: 30, 11: 38, 12: 30, 14: 34, 15: 26, 16: 50, 17: 19, 3: 27}
+        return None, None
 
     morning = sum(hours.get(h, 0) for h in range(6, 12))
     daytime = sum(hours.get(h, 0) for h in range(12, 18))
@@ -196,6 +210,8 @@ def get_commit_stats(repos):
     return daily_stats, weekly_stats
 
 def update_section(content, start_tag, end_tag, replacement_text):
+    if replacement_text is None:
+        return content
     pattern = rf"({re.escape(start_tag)})([\s\S]*?)({re.escape(end_tag)})"
     return re.sub(pattern, lambda m: f"{m.group(1)}\n{replacement_text}\n{m.group(3)}", content)
 
@@ -268,7 +284,7 @@ def main():
 
     with open(readme_path, "w", encoding="utf-8") as f:
         f.write(readme)
-    print("README.md successfully updated with full metrics!")
+    print("README.md successfully updated.")
 
 if __name__ == "__main__":
     main()
