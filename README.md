@@ -96,19 +96,21 @@ Plus the 3D essentials: **Open3D**, **PyVista** and **GDAL**.
 <img src="https://github-profile-summary-cards.vercel.app/api/cards/productive-time?username=ndree97&theme=gotham&utcOffset=2" alt="Commits by hour of the day" />
 
 <!--START_SECTION_PROFILE_VIEWS:readme-info-->
+
 <!--END_SECTION_PROFILE_VIEWS:readme-info-->
 
 <!--START_SECTION_LINES_OF_CODE:readme-info-->
+**🧑‍💻 2.0 million lines across my repositories**
 <!--END_SECTION_LINES_OF_CODE:readme-info-->
 
 <!--START_SECTION_DAILY_COMMIT:readme-info-->
 ```text
 I'm an early 🐤
 
-🌞 Morning     69 commits █████░░░░░░░░░░░░░░░░░░░░  21.2%
-🌆 Daytime    181 commits ██████████████░░░░░░░░░░░  55.7%
-🌃 Evening     43 commits ███░░░░░░░░░░░░░░░░░░░░░░  13.2%
-🌙 Night       32 commits ██░░░░░░░░░░░░░░░░░░░░░░░   9.8%
+🌞 Morning    173 commits ██████░░░░░░░░░░░░░░░░░░░  25.4%
+🌆 Daytime    426 commits ████████████████░░░░░░░░░  62.6%
+🌃 Evening     49 commits ██░░░░░░░░░░░░░░░░░░░░░░░   7.2%
+🌙 Night       33 commits █░░░░░░░░░░░░░░░░░░░░░░░░   4.8%
 ```
 <!--END_SECTION_DAILY_COMMIT:readme-info-->
 
@@ -116,13 +118,13 @@ I'm an early 🐤
 ```text
 📅 I'm Most Productive on Mondays
 
-Monday       104 commits ████████░░░░░░░░░░░░░░░░░  32.0%
-Tuesday       38 commits ███░░░░░░░░░░░░░░░░░░░░░░  11.7%
-Wednesday     54 commits ████░░░░░░░░░░░░░░░░░░░░░  16.6%
-Thursday      49 commits ████░░░░░░░░░░░░░░░░░░░░░  15.1%
-Friday        56 commits ████░░░░░░░░░░░░░░░░░░░░░  17.2%
-Saturday      20 commits ██░░░░░░░░░░░░░░░░░░░░░░░   6.2%
-Sunday         4 commits ░░░░░░░░░░░░░░░░░░░░░░░░░   1.2%
+Monday       172 commits ██████░░░░░░░░░░░░░░░░░░░  25.3%
+Tuesday       96 commits ████░░░░░░░░░░░░░░░░░░░░░  14.1%
+Wednesday    137 commits █████░░░░░░░░░░░░░░░░░░░░  20.1%
+Thursday     136 commits █████░░░░░░░░░░░░░░░░░░░░  20.0%
+Friday       110 commits ████░░░░░░░░░░░░░░░░░░░░░  16.2%
+Saturday      25 commits █░░░░░░░░░░░░░░░░░░░░░░░░   3.7%
+Sunday         5 commits ░░░░░░░░░░░░░░░░░░░░░░░░░   0.7%
 ```
 <!--END_SECTION_WEEKLY_COMMIT:readme-info-->
 
@@ -139,7 +141,7 @@ JavaScript    1 repo  ░░░░░░░░░░░░░░░░░░░�
 <!--END_SECTION_LANGUAGE:readme-info-->
 
 <!--START_SECTION_CONTRIBUTIONS:readme-info-->
-**🏆 628 contributions in the last 12 months**
+**🏆 630 contributions in the last 12 months**
 <!--END_SECTION_CONTRIBUTIONS:readme-info-->
 
 </div>
