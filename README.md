@@ -107,10 +107,10 @@ Plus the 3D essentials: **Open3D**, **PyVista** and **GDAL**.
 ```text
 I'm an early 🐤
 
-🌞 Morning    173 commits ██████░░░░░░░░░░░░░░░░░░░  25.4%
-🌆 Daytime    426 commits ████████████████░░░░░░░░░  62.6%
-🌃 Evening     49 commits ██░░░░░░░░░░░░░░░░░░░░░░░   7.2%
-🌙 Night       33 commits █░░░░░░░░░░░░░░░░░░░░░░░░   4.8%
+🌞 Morning    173 commits ██████░░░░░░░░░░░░░░░░░░░  25.0%
+🌆 Daytime    426 commits ███████████████░░░░░░░░░░  61.6%
+🌃 Evening     51 commits ██░░░░░░░░░░░░░░░░░░░░░░░   7.4%
+🌙 Night       42 commits ██░░░░░░░░░░░░░░░░░░░░░░░   6.1%
 ```
 <!--END_SECTION_DAILY_COMMIT:readme-info-->
 
@@ -118,13 +118,13 @@ I'm an early 🐤
 ```text
 📅 I'm Most Productive on Mondays
 
-Monday       172 commits ██████░░░░░░░░░░░░░░░░░░░  25.3%
-Tuesday       96 commits ████░░░░░░░░░░░░░░░░░░░░░  14.1%
-Wednesday    137 commits █████░░░░░░░░░░░░░░░░░░░░  20.1%
-Thursday     136 commits █████░░░░░░░░░░░░░░░░░░░░  20.0%
-Friday       110 commits ████░░░░░░░░░░░░░░░░░░░░░  16.2%
-Saturday      25 commits █░░░░░░░░░░░░░░░░░░░░░░░░   3.7%
-Sunday         5 commits ░░░░░░░░░░░░░░░░░░░░░░░░░   0.7%
+Monday       181 commits ███████░░░░░░░░░░░░░░░░░░  26.2%
+Tuesday       96 commits ███░░░░░░░░░░░░░░░░░░░░░░  13.9%
+Wednesday    137 commits █████░░░░░░░░░░░░░░░░░░░░  19.8%
+Thursday     136 commits █████░░░░░░░░░░░░░░░░░░░░  19.7%
+Friday       110 commits ████░░░░░░░░░░░░░░░░░░░░░  15.9%
+Saturday      25 commits █░░░░░░░░░░░░░░░░░░░░░░░░   3.6%
+Sunday         7 commits ░░░░░░░░░░░░░░░░░░░░░░░░░   1.0%
 ```
 <!--END_SECTION_WEEKLY_COMMIT:readme-info-->
 
@@ -132,16 +132,16 @@ Sunday         5 commits ░░░░░░░░░░░░░░░░░░�
 ```text
 My 💖 language Python
 
-Python       47 repos █████████████████████░░░░  83.9%
-TypeScript    4 repos ██░░░░░░░░░░░░░░░░░░░░░░░   7.1%
-HTML          3 repos █░░░░░░░░░░░░░░░░░░░░░░░░   5.4%
+Python       47 repos █████████████████████░░░░  82.5%
+TypeScript    4 repos ██░░░░░░░░░░░░░░░░░░░░░░░   7.0%
+HTML          3 repos █░░░░░░░░░░░░░░░░░░░░░░░░   5.3%
+C#            1 repo  ░░░░░░░░░░░░░░░░░░░░░░░░░   1.8%
 Rust          1 repo  ░░░░░░░░░░░░░░░░░░░░░░░░░   1.8%
-JavaScript    1 repo  ░░░░░░░░░░░░░░░░░░░░░░░░░   1.8%
 ```
 <!--END_SECTION_LANGUAGE:readme-info-->
 
 <!--START_SECTION_CONTRIBUTIONS:readme-info-->
-**🏆 630 contributions in the last 12 months**
+**🏆 642 contributions in the last 12 months**
 <!--END_SECTION_CONTRIBUTIONS:readme-info-->
 
 </div>
